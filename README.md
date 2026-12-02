@@ -1,55 +1,93 @@
-# 📒 Agenda de Contatos Pessoais
+<div align="center">
 
-Uma agenda digital simples e prática para organizar seus contatos do dia a dia.
+# Agenda de Contatos
 
-## ✨ O que faz esse sistema?
+**Agenda desktop em Python com Tkinter e SQLite.**
 
-É uma agenda eletrônica onde você pode:
+![Python](https://img.shields.io/badge/Python-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![Tkinter](https://img.shields.io/badge/Tkinter-3776AB?style=for-the-badge&logo=python&logoColor=white)
+![SQLite](https://img.shields.io/badge/SQLite-003B57?style=for-the-badge&logo=sqlite&logoColor=white)
 
-- ✅ **Adicionar** novos contatos
-- 📋 **Ver todos** os contatos em uma tabela organizada
-- ✏️ **Editar** informações quando precisar atualizar
-- 🗑️ **Excluir** contatos que não usa mais
-- 🔍 **Buscar** por nome para encontrar rápido
-- 🧹 **Limpar** os campos com um clique
+</div>
 
-## 🚀 Como usar é super fácil!
+## Sobre
 
-### Primeiros passos:
+Agenda de contatos pessoais com interface desktop em **Tkinter** e persistência local em **SQLite**. Permite adicionar, listar, editar, excluir e buscar contatos, com banco criado automaticamente na primeira execução.
+
+## Funcionalidades
+
+- Adicionar contatos com nome, telefone, e-mail e endereço.
+- Listar contatos em tabela.
+- Editar contato selecionado.
+- Excluir contato com confirmação.
+- Buscar por nome.
+- Limpar campos do formulário.
+- Banco SQLite criado automaticamente (`banco.db`).
+
+## Stack
+
+| Tecnologia | Uso |
+|---|---|
+| Python 3 | Linguagem |
+| Tkinter | Interface gráfica |
+| SQLite | Banco local |
+
+## Estrutura
+
+```text
+.
+├── projeto.py     # aplicação completa
+├── banco.db       # criado automaticamente (não versionar)
+└── README.md
+```
+
+## Como executar
+
+### Pré-requisitos
+
+- Python 3.10+
+- Tkinter (incluído no instalador do Windows; no Linux pode exigir `python3-tk`)
+
+### Executar
+
 ```bash
-# Baixe o arquivo e execute:
-python agenda_contatos.py
-Dica importante:
-O programa cria o banco de dados automaticamente
+git clone https://github.com/JGOliveiraQ/projeto-coding-agenda.git
+cd projeto-coding-agenda
+python projeto.py
+```
 
-Só precisa ter o Python instalado
+O arquivo `banco.db` é criado na mesma pasta na primeira execução.
 
-Funciona no Windows, Mac ou Linux
+### Linux
 
-🛠️ O que tem dentro?
-Tecnologias usadas:
+Caso o Tkinter não esteja disponível:
 
-Python (a linguagem principal)
+```bash
+sudo apt install python3-tk
+```
 
-SQLite (banco de dados simples)
+## Banco de dados
 
-Tkinter (a interface visual)
+```sql
+CREATE TABLE contatos (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    nome TEXT NOT NULL,
+    telefone TEXT NOT NULL,
+    email TEXT,
+    endereco TEXT
+);
+```
 
-Campos de cada contato:
+## Observações
 
-Nome 📛 (obrigatório)
+- Os dados ficam apenas na máquina local.
+- Para backup, copie o arquivo `banco.db`.
+- O arquivo `banco.db` e a pasta `__pycache__/` não devem ser versionados.
 
-Telefone 📞 (obrigatório)
+## Créditos
 
-Email 📧 (opcional)
+Desenvolvido por **Felipe Mitchell Campos Rampos** e **João Guilherme Oliveira Queiroz de Moura**.
 
-Endereco 🏠 (opcional)
+---
 
-📁 Arquivos do projeto
-text
-sua_pasta/
-└── agenda_contatos.py    # Arquivo principal
-└── banco.db             # Criado automaticamente
-└── README.md            # Este guia
-👤 Desenvolvido por Felipe Mitchell Campos Rampos 
-👤 Desenvolvido por João Guilherme Oliveira Queiroz de Moura
+Projeto acadêmico de introdução a Python, interfaces gráficas e banco de dados.
